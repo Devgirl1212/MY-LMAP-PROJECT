@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 230 40% 6%;
+    --foreground: 210 40% 98%;
+    --card: 230 40% 10%;
+    --card-foreground: 210 40% 98%;
+    --popover: 230 40% 6%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 200 100% 70%;
+    --primary-foreground: 230 40% 10%;
+    --secondary: 260 80% 80%;
+    --secondary-foreground: 230 40% 10%;
+    --muted: 230 20% 20%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 200 100% 80%;
+    --accent-foreground: 230 40% 10%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 230 20% 20%;
+    --input: 230 20% 20%;
+    --ring: 200 100% 70%;
+    --radius: 1.5rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground transition-colors duration-1000 font-sans;
+  }
+}
+
+.glow-blue {
+  text-shadow: 0 0 15px rgba(135, 206, 250, 0.6), 0 0 30px rgba(135, 206, 250, 0.4);
+}
+
+.light-cast-blue {
+  background: radial-gradient(circle at 0% 50%, rgba(135, 206, 250, 0.15) 0%, transparent 70%);
+}
+
+.scanline-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: rgba(135, 206, 250, 0.05);
+  box-shadow: 0 0 10px rgba(135, 206, 250, 0.1);
+  z-index: 50;
+  pointer-events: none;
+  animation: scanline 10s linear infinite;
+}
+
+.noise-bg {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  opacity: 0.02;
+  pointer-events: none;
+}
